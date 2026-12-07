@@ -574,6 +574,11 @@ Sumber: https://www.kaggle.com/datasets/blastchar/telco-customer-churn
 - Threshold berbasis F1 tidak memperhitungkan biaya retensi sebenarnya.
 - Aplikasi ini untuk keperluan pembelajaran, bukan sistem keputusan produksi.
 
+### Repositori dan artikel
+- 💻 GitHub: [https://github.com/MCL25-786/AI-telco-churn-prediction](https://github.com/MCL25-786/AI-telco-churn-prediction)
+- 📝 Artikel Medium: [Memprediksi Customer Churn Telekomunikasi dengan Machine Learning dan Streamlit](https://medium.com/@marcellchristian25/memprediksi-customer-churn-telekomunikasi-dengan-machine-learning-dan-streamlit-a0612611e498)
+""")
+
 
 {"Beranda": page_home, "Eksplorasi Data": page_eda, "Prediksi Churn": page_predict,
  "Evaluasi Model": page_eval, "Tentang Proyek": page_about}[page]()
