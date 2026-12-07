@@ -16,8 +16,128 @@ from sklearn.metrics import (ConfusionMatrixDisplay, PrecisionRecallDisplay,
 import model_utils as mu
 
 st.set_page_config(page_title="Prediksi Churn Telco", page_icon="📡", layout="wide")
-sns.set_theme(style="whitegrid")
 RED, GREEN, BLUE = "#D1495B", "#4C9F70", "#3D5A80"
+NAVY, INK, SOFT = "#1B2A49", "#1F2A44", "#F5F7FB"
+
+# ------------------------------------------------------------------ tampilan (hanya gaya, bukan isi)
+sns.set_theme(style="whitegrid", rc={
+    "figure.facecolor": "white", "axes.facecolor": "white", "savefig.facecolor": "white",
+    "axes.edgecolor": "#CBD3E1", "grid.color": "#E6EAF2", "grid.linestyle": "-",
+    "axes.labelcolor": INK, "text.color": INK, "xtick.color": "#4A5675", "ytick.color": "#4A5675",
+    "axes.titleweight": "bold", "axes.titlesize": 11, "axes.titlecolor": INK,
+    "axes.spines.top": False, "axes.spines.right": False,
+    "font.family": "sans-serif", "figure.dpi": 110,
+})
+
+CUSTOM_CSS = f"""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+html, body, [class*="css"], [data-testid="stAppViewContainer"] {{ font-family: 'Inter', sans-serif; }}
+
+/* latar halaman */
+[data-testid="stAppViewContainer"] {{
+    background: radial-gradient(1200px 500px at 85% -10%, #FCE6EA 0%, rgba(252,230,234,0) 60%),
+                radial-gradient(900px 500px at -10% 0%, #E1E9F7 0%, rgba(225,233,247,0) 60%),
+                {SOFT};
+}}
+[data-testid="stHeader"] {{ background: transparent; }}
+.block-container {{ padding-top: 2.2rem; padding-bottom: 3rem; max-width: 1250px; }}
+
+/* judul */
+h1 {{
+    font-weight: 800 !important; letter-spacing: -0.5px; color: {NAVY} !important;
+    padding-bottom: .55rem; margin-bottom: 1rem !important;
+    background: linear-gradient({RED}, {RED}) left bottom / 90px 4px no-repeat;
+}}
+h2, h3 {{ color: {NAVY} !important; font-weight: 700 !important; letter-spacing: -0.2px; }}
+h3 {{ border-left: 4px solid {RED}; padding-left: .6rem; margin-top: 1.4rem !important; }}
+
+/* sidebar */
+[data-testid="stSidebar"] {{
+    background: linear-gradient(180deg, {NAVY} 0%, #2B4170 55%, {BLUE} 100%);
+    border-right: none;
+}}
+[data-testid="stSidebar"] * {{ color: #F2F5FB !important; }}
+[data-testid="stSidebar"] h1 {{
+    background: none; font-size: 1.45rem; padding-bottom: 0; color: #FFFFFF !important;
+}}
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] * {{ color: #AFC0E0 !important; }}
+[data-testid="stSidebar"] hr {{ border-color: rgba(255,255,255,.18); }}
+[data-testid="stSidebar"] [role="radiogroup"] {{ gap: .3rem; }}
+[data-testid="stSidebar"] [role="radiogroup"] > label {{
+    background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.10);
+    border-radius: 10px; padding: .5rem .8rem; transition: all .18s ease; width: 100%;
+}}
+[data-testid="stSidebar"] [role="radiogroup"] > label:hover {{
+    background: rgba(255,255,255,.16); transform: translateX(3px);
+}}
+[data-testid="stSidebar"] [role="radiogroup"] > label:has(input:checked) {{
+    background: linear-gradient(90deg, {RED}, #E86A7A); border-color: transparent;
+    box-shadow: 0 4px 14px rgba(209,73,91,.45);
+}}
+
+/* kartu metrik */
+[data-testid="stMetric"] {{
+    background: #FFFFFF; border-radius: 16px; padding: 1rem 1.2rem;
+    border: 1px solid #E3E9F4; border-left: 5px solid {RED};
+    box-shadow: 0 6px 18px rgba(27,42,73,.07); transition: transform .18s ease, box-shadow .18s ease;
+}}
+[data-testid="stMetric"]:hover {{ transform: translateY(-3px); box-shadow: 0 12px 26px rgba(27,42,73,.12); }}
+[data-testid="stMetricLabel"] * {{ color: #5B6788 !important; font-weight: 600; font-size: .85rem; }}
+[data-testid="stMetricValue"] {{ color: {NAVY}; font-weight: 800; }}
+
+/* tab */
+[data-baseweb="tab-list"] {{ gap: .4rem; border-bottom: 2px solid #DDE4F1; }}
+[data-baseweb="tab"] {{
+    border-radius: 10px 10px 0 0; padding: .55rem 1.1rem; font-weight: 600; color: #5B6788;
+}}
+[data-baseweb="tab"]:hover {{ background: #EAF0FA; }}
+[aria-selected="true"][data-baseweb="tab"] {{ color: {RED}; background: #FFFFFF; }}
+[data-baseweb="tab-highlight"] {{ background-color: {RED}; height: 3px; }}
+
+/* formulir prediksi */
+[data-testid="stForm"] {{
+    background: #FFFFFF; border: 1px solid #E3E9F4; border-radius: 18px; padding: 1.4rem 1.6rem;
+    box-shadow: 0 8px 24px rgba(27,42,73,.07);
+}}
+[data-baseweb="select"] > div, [data-baseweb="input"] > div, [data-testid="stNumberInput"] input {{
+    border-radius: 10px !important; background: #F5F7FB;
+}}
+
+/* tombol */
+.stButton > button, [data-testid="stFormSubmitButton"] > button {{
+    background: linear-gradient(90deg, {RED}, #E86A7A); color: #FFFFFF; border: none;
+    border-radius: 12px; padding: .6rem 1.8rem; font-weight: 700; letter-spacing: .3px;
+    box-shadow: 0 6px 16px rgba(209,73,91,.35); transition: all .18s ease;
+}}
+.stButton > button:hover, [data-testid="stFormSubmitButton"] > button:hover {{
+    transform: translateY(-2px); box-shadow: 0 10px 22px rgba(209,73,91,.45); color: #FFFFFF; border: none;
+}}
+
+/* grafik, gambar, tabel */
+[data-testid="stImage"] img {{
+    border-radius: 14px; background: #FFFFFF; padding: .6rem;
+    border: 1px solid #E3E9F4; box-shadow: 0 6px 18px rgba(27,42,73,.07);
+}}
+[data-testid="stDataFrame"] {{
+    border-radius: 14px; overflow: hidden; border: 1px solid #E3E9F4; box-shadow: 0 6px 18px rgba(27,42,73,.06);
+}}
+
+/* kotak info/sukses/error, expander, progress */
+[data-testid="stAlert"] {{ border-radius: 14px; border: none; box-shadow: 0 4px 14px rgba(27,42,73,.07); }}
+[data-testid="stExpander"] {{
+    background: #FFFFFF; border: 1px solid #E3E9F4; border-radius: 14px; overflow: hidden;
+}}
+[data-testid="stProgress"] > div > div {{ border-radius: 999px; height: .7rem; }}
+[data-testid="stProgress"] > div > div > div {{ background: linear-gradient(90deg, {GREEN}, #E9B949, {RED}); }}
+hr {{ border-color: #DDE4F1 !important; }}
+code {{ color: {RED}; background: #FBE9EC; border-radius: 6px; }}
+
+/* sembunyikan menu & footer bawaan Streamlit */
+#MainMenu, footer {{ visibility: hidden; }}
+</style>
+"""
+st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
 
 PAGES = ["Beranda", "Eksplorasi Data", "Prediksi Churn", "Evaluasi Model", "Tentang Proyek"]
 
