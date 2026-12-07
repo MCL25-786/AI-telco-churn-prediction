@@ -231,6 +231,47 @@ code {{ color: {RED}; background: #FBE9EC; border-radius: 6px; }}
 /* toolbar atas (Share, dll.) */
 [data-testid="stHeader"] *, [data-testid="stToolbar"] * {{ color: {INK} !important; }}
 
+/* ===== putaran 2: semua lapisan dalam widget di formulir dibuat terang ===== */
+:root, .stApp, [data-testid="stApp"] {{ color-scheme: light !important; }}
+[data-testid="stForm"], [data-testid="stForm"] > div {{ background-color: #FFFFFF !important; }}
+
+/* kotak pilihan: lapisan luar terang, semua lapisan dalam transparan agar tidak ada blok hitam */
+[data-testid="stMain"] [data-baseweb="select"] > div {{ background-color: #F5F7FB !important; }}
+[data-testid="stMain"] [data-baseweb="select"] > div * {{ background-color: transparent !important; }}
+[data-testid="stMain"] [data-baseweb="select"] input {{
+    background-color: transparent !important; color: {INK} !important; -webkit-text-fill-color: {INK} !important;
+}}
+[data-testid="stMain"] [data-baseweb="select"] [data-baseweb="tag"] {{ background-color: #FBE9EC !important; }}
+
+/* kolom angka */
+[data-testid="stMain"] [data-baseweb="input"] > div, [data-testid="stMain"] [data-baseweb="base-input"] > div {{
+    background-color: transparent !important;
+}}
+[data-testid="stMain"] [data-baseweb="input"] input, [data-testid="stMain"] [data-baseweb="base-input"] input,
+[data-testid="stMain"] [data-testid="stNumberInput"] input {{
+    background-color: #F5F7FB !important; color: {INK} !important; -webkit-text-fill-color: {INK} !important;
+    caret-color: {RED};
+}}
+[data-testid="stMain"] [data-testid="stNumberInputContainer"] {{ border: 1px solid #D5DCEB !important; overflow: hidden; }}
+
+/* slider: angka, label, dan jalur */
+[data-testid="stMain"] [data-testid="stSlider"] div[data-baseweb="slider"] > div > div {{ background-color: transparent; }}
+[data-testid="stMain"] [data-testid="stSliderThumbValue"], [data-testid="stMain"] [data-testid="stSliderThumbValue"] * {{
+    color: {RED} !important; background: transparent !important; font-weight: 700;
+}}
+[data-testid="stMain"] [data-testid="stSliderTickBarMin"], [data-testid="stMain"] [data-testid="stSliderTickBarMax"] {{
+    color: #5B6788 !important; background: transparent !important;
+}}
+
+/* label & teks bantuan di dalam formulir */
+[data-testid="stForm"] label, [data-testid="stForm"] label *, [data-testid="stForm"] p,
+[data-testid="stForm"] [data-testid="stWidgetLabel"] * {{ color: {INK} !important; }}
+[data-testid="stForm"] [data-testid="stCaptionContainer"] * {{ color: #5B6788 !important; }}
+[data-testid="stForm"] [data-testid="stTooltipIcon"] svg {{ fill: #5B6788 !important; }}
+
+/* tombol Prediksi tetap putih di atas gradasi merah */
+[data-testid="stFormSubmitButton"] > button, [data-testid="stFormSubmitButton"] > button * {{ color: #FFFFFF !important; }}
+
 /* sembunyikan menu & footer bawaan Streamlit */
 #MainMenu, footer {{ visibility: hidden; }}
 </style>
