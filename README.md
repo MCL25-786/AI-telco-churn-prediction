@@ -33,9 +33,7 @@ Mempertahankan pelanggan lama jauh lebih murah daripada mencari pelanggan baru. 
 | Logistic Regression (baseline) | 0,60 | 0,538 | 0,703 | 0,610 | 0,842 | 0,634 |
 | Random Forest (pembanding) | 0,56 | 0,559 | 0,738 | **0,636** | 0,846 | **0,657** |
 
-Random Forest sedikit unggul, tetapi selisihnya kecil dan hanya sebagian signifikan menurut bootstrap. Detail lengkap ada di laporan PDF.
-
-![Evaluasi model](figures/07_evaluasi_model.png)
+Random Forest sedikit unggul, tetapi selisihnya kecil dan hanya sebagian signifikan menurut bootstrap.
 
 ## Fitur aplikasi Streamlit
 - **Beranda** – ringkasan proyek dan temuan utama.
