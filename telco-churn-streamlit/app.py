@@ -575,8 +575,8 @@ Sumber: https://www.kaggle.com/datasets/blastchar/telco-customer-churn
 - Aplikasi ini untuk keperluan pembelajaran, bukan sistem keputusan produksi.
 
 ### Repositori dan artikel
-Isi tautan GitHub dan Medium kelompok pada bagian ini sebelum dikumpulkan (lihat `README.md`).
-""")
+Link Github : 'https://github.com/MCL25-786/AI-telco-churn-prediction'
+Link Medium : 'https://medium.com/@marcellchristian25/memprediksi-customer-churn-telekomunikasi-dengan-machine-learning-dan-streamlit-a0612611e498'
 
 
 {"Beranda": page_home, "Eksplorasi Data": page_eda, "Prediksi Churn": page_predict,
