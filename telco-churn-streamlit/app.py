@@ -16,15 +16,16 @@ from sklearn.metrics import (ConfusionMatrixDisplay, PrecisionRecallDisplay,
 import model_utils as mu
 
 st.set_page_config(page_title="Prediksi Churn Telco", page_icon="📡", layout="wide")
-RED, GREEN, BLUE = "#D1495B", "#4C9F70", "#3D5A80"
-NAVY, INK, SOFT = "#1B2A49", "#1F2A44", "#F5F7FB"
+RED, GREEN, BLUE = "#E8566B", "#4FBF86", "#6C9BEA"
+BG, CARD, BORDER, TEXT, MUTED, LINE = "#0E1424", "#161E33", "#26304D", "#E8ECF6", "#9AA7C2", "#C9D2E8"
 
 # ------------------------------------------------------------------ tampilan (hanya gaya, bukan isi)
-sns.set_theme(style="whitegrid", rc={
-    "figure.facecolor": "white", "axes.facecolor": "white", "savefig.facecolor": "white",
-    "axes.edgecolor": "#CBD3E1", "grid.color": "#E6EAF2", "grid.linestyle": "-",
-    "axes.labelcolor": INK, "text.color": INK, "xtick.color": "#4A5675", "ytick.color": "#4A5675",
-    "axes.titleweight": "bold", "axes.titlesize": 11, "axes.titlecolor": INK,
+sns.set_theme(style="darkgrid", rc={
+    "figure.facecolor": CARD, "axes.facecolor": CARD, "savefig.facecolor": CARD,
+    "axes.edgecolor": BORDER, "grid.color": BORDER, "grid.linestyle": "-",
+    "axes.labelcolor": TEXT, "text.color": TEXT, "xtick.color": MUTED, "ytick.color": MUTED,
+    "axes.titleweight": "bold", "axes.titlesize": 11, "axes.titlecolor": TEXT,
+    "legend.facecolor": CARD, "legend.edgecolor": BORDER, "legend.labelcolor": TEXT,
     "axes.spines.top": False, "axes.spines.right": False,
     "font.family": "sans-serif", "figure.dpi": 110,
 })
@@ -36,293 +37,102 @@ html, body, [class*="css"], [data-testid="stAppViewContainer"] {{ font-family: '
 
 /* latar halaman */
 [data-testid="stAppViewContainer"] {{
-    background: radial-gradient(1200px 500px at 85% -10%, #FCE6EA 0%, rgba(252,230,234,0) 60%),
-                radial-gradient(900px 500px at -10% 0%, #E1E9F7 0%, rgba(225,233,247,0) 60%),
-                {SOFT};
+    background: radial-gradient(1100px 520px at 90% -10%, rgba(232,86,107,.20) 0%, rgba(232,86,107,0) 60%),
+                radial-gradient(900px 520px at -10% 0%, rgba(108,155,234,.16) 0%, rgba(108,155,234,0) 60%),
+                {BG};
 }}
 [data-testid="stHeader"] {{ background: transparent; }}
 .block-container {{ padding-top: 2.2rem; padding-bottom: 3rem; max-width: 1250px; }}
 
 /* judul */
 h1 {{
-    font-weight: 800 !important; letter-spacing: -0.5px; color: {NAVY} !important;
+    font-weight: 800 !important; letter-spacing: -0.5px; color: #FFFFFF !important;
     padding-bottom: .55rem; margin-bottom: 1rem !important;
     background: linear-gradient({RED}, {RED}) left bottom / 90px 4px no-repeat;
 }}
-h2, h3 {{ color: {NAVY} !important; font-weight: 700 !important; letter-spacing: -0.2px; }}
+h2, h3 {{ color: #FFFFFF !important; font-weight: 700 !important; letter-spacing: -0.2px; }}
 h3 {{ border-left: 4px solid {RED}; padding-left: .6rem; margin-top: 1.4rem !important; }}
 
 /* sidebar */
 [data-testid="stSidebar"] {{
-    background: linear-gradient(180deg, {NAVY} 0%, #2B4170 55%, {BLUE} 100%);
-    border-right: none;
+    background: linear-gradient(180deg, #0A0F1E 0%, #111A33 60%, #18274A 100%);
+    border-right: 1px solid {BORDER};
 }}
-[data-testid="stSidebar"] * {{ color: #F2F5FB !important; }}
-[data-testid="stSidebar"] h1 {{
-    background: none; font-size: 1.45rem; padding-bottom: 0; color: #FFFFFF !important;
-}}
-[data-testid="stSidebar"] [data-testid="stCaptionContainer"] * {{ color: #AFC0E0 !important; }}
-[data-testid="stSidebar"] hr {{ border-color: rgba(255,255,255,.18); }}
-[data-testid="stSidebar"] [role="radiogroup"] {{ gap: .3rem; }}
+[data-testid="stSidebar"] h1 {{ background: none; font-size: 1.45rem; padding-bottom: 0; }}
+[data-testid="stSidebar"] hr {{ border-color: {BORDER}; }}
+[data-testid="stSidebar"] [role="radiogroup"] {{ gap: .35rem; }}
 [data-testid="stSidebar"] [role="radiogroup"] > label {{
-    background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.10);
-    border-radius: 10px; padding: .5rem .8rem; transition: all .18s ease; width: 100%;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08);
+    border-radius: 12px; padding: .7rem 1rem; transition: all .18s ease; width: 100%;
 }}
+[data-testid="stSidebar"] [role="radiogroup"] > label p {{ font-size: 1.02rem; font-weight: 600; }}
 [data-testid="stSidebar"] [role="radiogroup"] > label:hover {{
-    background: rgba(255,255,255,.16); transform: translateX(3px);
+    background: rgba(255,255,255,.12); transform: translateX(3px);
 }}
 [data-testid="stSidebar"] [role="radiogroup"] > label:has(input:checked) {{
-    background: linear-gradient(90deg, {RED}, #E86A7A); border-color: transparent;
-    box-shadow: 0 4px 14px rgba(209,73,91,.45);
+    background: linear-gradient(90deg, {RED}, #F0788A); border-color: transparent;
+    box-shadow: 0 6px 18px rgba(232,86,107,.40);
 }}
+[data-testid="stSidebar"] [role="radiogroup"] > label:has(input:checked) * {{ color: #FFFFFF !important; }}
 
 /* kartu metrik */
 [data-testid="stMetric"] {{
-    background: #FFFFFF; border-radius: 16px; padding: 1rem 1.2rem;
-    border: 1px solid #E3E9F4; border-left: 5px solid {RED};
-    box-shadow: 0 6px 18px rgba(27,42,73,.07); transition: transform .18s ease, box-shadow .18s ease;
+    background: {CARD}; border-radius: 16px; padding: 1rem 1.2rem;
+    border: 1px solid {BORDER}; border-left: 5px solid {RED};
+    box-shadow: 0 8px 22px rgba(0,0,0,.30); transition: transform .18s ease, box-shadow .18s ease;
 }}
-[data-testid="stMetric"]:hover {{ transform: translateY(-3px); box-shadow: 0 12px 26px rgba(27,42,73,.12); }}
-[data-testid="stMetricLabel"] * {{ color: #5B6788 !important; font-weight: 600; font-size: .85rem; }}
-[data-testid="stMetricValue"] {{ color: {NAVY}; font-weight: 800; }}
+[data-testid="stMetric"]:hover {{ transform: translateY(-3px); box-shadow: 0 14px 30px rgba(0,0,0,.42); }}
+[data-testid="stMetricLabel"] * {{ color: {MUTED} !important; font-weight: 600; font-size: .85rem; }}
+[data-testid="stMetricValue"], [data-testid="stMetricValue"] * {{ color: #FFFFFF !important; font-weight: 800; }}
 
 /* tab */
-[data-baseweb="tab-list"] {{ gap: .4rem; border-bottom: 2px solid #DDE4F1; }}
-[data-baseweb="tab"] {{
-    border-radius: 10px 10px 0 0; padding: .55rem 1.1rem; font-weight: 600; color: #5B6788;
-}}
-[data-baseweb="tab"]:hover {{ background: #EAF0FA; }}
-[aria-selected="true"][data-baseweb="tab"] {{ color: {RED}; background: #FFFFFF; }}
+[data-baseweb="tab-list"] {{ gap: .4rem; border-bottom: 1px solid {BORDER}; }}
+[data-baseweb="tab"] {{ border-radius: 10px 10px 0 0; padding: .55rem 1.1rem; font-weight: 600; }}
+[data-baseweb="tab"]:hover {{ background: rgba(255,255,255,.06); }}
+[aria-selected="true"][data-baseweb="tab"] {{ color: {RED}; }}
 [data-baseweb="tab-highlight"] {{ background-color: {RED}; height: 3px; }}
 
 /* formulir prediksi */
 [data-testid="stForm"] {{
-    background: #FFFFFF; border: 1px solid #E3E9F4; border-radius: 18px; padding: 1.4rem 1.6rem;
-    box-shadow: 0 8px 24px rgba(27,42,73,.07);
-}}
-[data-baseweb="select"] > div, [data-baseweb="input"] > div, [data-testid="stNumberInput"] input {{
-    border-radius: 10px !important; background: #F5F7FB;
+    background: {CARD}; border: 1px solid {BORDER}; border-radius: 18px; padding: 1.4rem 1.6rem;
+    box-shadow: 0 10px 28px rgba(0,0,0,.32);
 }}
 
 /* tombol */
 .stButton > button, [data-testid="stFormSubmitButton"] > button {{
-    background: linear-gradient(90deg, {RED}, #E86A7A); color: #FFFFFF; border: none;
+    background: linear-gradient(90deg, {RED}, #F0788A); color: #FFFFFF; border: none;
     border-radius: 12px; padding: .6rem 1.8rem; font-weight: 700; letter-spacing: .3px;
-    box-shadow: 0 6px 16px rgba(209,73,91,.35); transition: all .18s ease;
+    box-shadow: 0 6px 18px rgba(232,86,107,.35); transition: all .18s ease;
 }}
 .stButton > button:hover, [data-testid="stFormSubmitButton"] > button:hover {{
-    transform: translateY(-2px); box-shadow: 0 10px 22px rgba(209,73,91,.45); color: #FFFFFF; border: none;
+    transform: translateY(-2px); box-shadow: 0 12px 26px rgba(232,86,107,.50); color: #FFFFFF; border: none;
 }}
+.stButton > button p, [data-testid="stFormSubmitButton"] > button p {{ color: #FFFFFF !important; }}
 
 /* grafik, gambar, tabel */
 [data-testid="stImage"] img {{
-    border-radius: 14px; background: #FFFFFF; padding: .6rem;
-    border: 1px solid #E3E9F4; box-shadow: 0 6px 18px rgba(27,42,73,.07);
+    border-radius: 14px; background: {CARD}; padding: .6rem;
+    border: 1px solid {BORDER}; box-shadow: 0 8px 22px rgba(0,0,0,.30);
 }}
 [data-testid="stDataFrame"] {{
-    border-radius: 14px; overflow: hidden; border: 1px solid #E3E9F4; box-shadow: 0 6px 18px rgba(27,42,73,.06);
+    border-radius: 14px; overflow: hidden; border: 1px solid {BORDER}; box-shadow: 0 8px 22px rgba(0,0,0,.25);
 }}
 
 /* kotak info/sukses/error, expander, progress */
-[data-testid="stAlert"] {{ border-radius: 14px; border: none; box-shadow: 0 4px 14px rgba(27,42,73,.07); }}
-[data-testid="stExpander"] {{
-    background: #FFFFFF; border: 1px solid #E3E9F4; border-radius: 14px; overflow: hidden;
-}}
+[data-testid="stAlert"] {{ border-radius: 14px; border: 1px solid {BORDER}; box-shadow: 0 6px 18px rgba(0,0,0,.25); }}
+[data-testid="stExpander"] {{ background: {CARD}; border: 1px solid {BORDER}; border-radius: 14px; overflow: hidden; }}
 [data-testid="stProgress"] > div > div {{ border-radius: 999px; height: .7rem; }}
 [data-testid="stProgress"] > div > div > div {{ background: linear-gradient(90deg, {GREEN}, #E9B949, {RED}); }}
-hr {{ border-color: #DDE4F1 !important; }}
-code {{ color: {RED}; background: #FBE9EC; border-radius: 6px; }}
+hr {{ border-color: {BORDER} !important; }}
+code {{ color: #FF8FA0; background: rgba(232,86,107,.14); border-radius: 6px; }}
+a {{ color: #8DB4FF !important; }}
 
-/* paksa teks area utama gelap & terbaca (aman di tema terang maupun gelap) */
-[data-testid="stMain"], [data-testid="stMain"] p, [data-testid="stMain"] li,
-[data-testid="stMain"] label, [data-testid="stMain"] label p, [data-testid="stMain"] label span,
-[data-testid="stMain"] [data-testid="stMarkdownContainer"], [data-testid="stMain"] [data-testid="stMarkdownContainer"] * ,
-[data-testid="stMain"] [data-testid="stCaptionContainer"], [data-testid="stMain"] [data-testid="stCaptionContainer"] * {{
-    color: {INK};
-}}
-[data-testid="stMain"] [data-testid="stCaptionContainer"], [data-testid="stMain"] [data-testid="stCaptionContainer"] * {{ color: #5B6788; }}
-[data-testid="stMain"] h1, [data-testid="stMain"] h2, [data-testid="stMain"] h3 {{ color: {NAVY} !important; }}
-[data-testid="stMain"] code {{ color: {RED}; }}
-[data-testid="stMain"] [data-baseweb="select"] *, [data-testid="stMain"] input, [data-testid="stMain"] textarea {{
-    color: {INK} !important; -webkit-text-fill-color: {INK};
-}}
-[data-testid="stMain"] [data-baseweb="select"] svg {{ fill: {INK}; }}
-[data-testid="stMain"] [data-baseweb="tab"] {{ color: #5B6788; }}
-[data-testid="stMain"] [aria-selected="true"][data-baseweb="tab"] {{ color: {RED}; }}
-[data-testid="stMain"] [data-testid="stMetricLabel"] * {{ color: #5B6788; }}
-[data-testid="stMain"] [data-testid="stMetricValue"], [data-testid="stMain"] [data-testid="stMetricValue"] * {{ color: {NAVY}; }}
-[data-testid="stMain"] button, [data-testid="stMain"] button p, [data-testid="stMain"] button span {{ color: #FFFFFF; }}
-[data-testid="stMain"] [data-testid="stExpander"] summary, [data-testid="stMain"] [data-testid="stExpander"] summary * {{ color: {INK}; }}
-
-/* banner */
-.hero {{ margin: 0 0 1.4rem 0; border-radius: 20px; box-shadow: 0 14px 34px rgba(27,42,73,.22); overflow: hidden; }}
+/* banner & logo */
+.hero {{ margin: 0 0 1.4rem 0; border-radius: 20px; box-shadow: 0 16px 38px rgba(0,0,0,.45); overflow: hidden;
+        border: 1px solid {BORDER}; }}
 .hero svg {{ display: block; width: 100%; height: auto; }}
 .side-logo {{ text-align: left; margin: .4rem 0 .2rem 0; }}
 
-/* menu navigasi sidebar: lebih besar & mudah ditekan */
-[data-testid="stSidebar"] [role="radiogroup"] > label {{ padding: .7rem 1rem; font-weight: 600; font-size: 1.02rem; }}
-[data-testid="stSidebar"] [role="radiogroup"] > label p {{ font-size: 1.02rem; }}
-
-/* ===== paksa semua widget terang (tidak bergantung pada tema bawaan) ===== */
-[data-testid="stMain"] [data-baseweb="select"] > div {{
-    background: #F5F7FB !important; border: 1px solid #D5DCEB !important; border-radius: 10px !important;
-}}
-[data-testid="stMain"] [data-baseweb="select"] > div:hover {{ border-color: {RED} !important; }}
-[data-testid="stMain"] [data-baseweb="select"] div, [data-testid="stMain"] [data-baseweb="select"] span {{
-    color: {INK} !important; -webkit-text-fill-color: {INK} !important; opacity: 1 !important;
-}}
-[data-testid="stMain"] [data-baseweb="select"] svg {{ fill: {INK} !important; }}
-
-/* daftar pilihan dropdown (muncul di luar area utama) */
-[data-baseweb="popover"] [data-baseweb="menu"], [data-baseweb="popover"] ul, [data-baseweb="popover"] > div {{
-    background: #FFFFFF !important; border-radius: 12px !important;
-}}
-[data-baseweb="popover"] li, [data-baseweb="popover"] li * , [data-baseweb="popover"] [role="option"],
-[data-baseweb="popover"] [role="option"] * {{ color: {INK} !important; background: transparent; }}
-[data-baseweb="popover"] li:hover, [data-baseweb="popover"] [role="option"]:hover,
-[data-baseweb="popover"] [aria-selected="true"] {{ background: #FBE9EC !important; }}
-
-/* kolom angka + tombol +/- */
-[data-testid="stMain"] [data-baseweb="input"], [data-testid="stMain"] [data-baseweb="base-input"],
-[data-testid="stMain"] [data-testid="stNumberInputContainer"] {{
-    background: #F5F7FB !important; border-radius: 10px !important; border-color: #D5DCEB !important;
-}}
-[data-testid="stMain"] [data-testid="stNumberInput"] button {{
-    background: #E3E9F4 !important; color: {INK} !important; border: none !important; box-shadow: none !important;
-}}
-[data-testid="stMain"] [data-testid="stNumberInput"] button:hover {{ background: #FBE9EC !important; transform: none; }}
-[data-testid="stMain"] [data-testid="stNumberInput"] button *, [data-testid="stMain"] [data-testid="stNumberInput"] svg {{
-    color: {INK} !important; fill: {INK} !important;
-}}
-
-/* checkbox */
-[data-testid="stMain"] label[data-baseweb="checkbox"] > span:first-child {{
-    background: #FFFFFF !important; border: 2px solid #9AA7C2 !important; border-radius: 6px !important;
-}}
-[data-testid="stMain"] label[data-baseweb="checkbox"]:has(input:checked) > span:first-child {{
-    background: {RED} !important; border-color: {RED} !important;
-}}
-
-/* radio: area utama & sidebar */
-[data-testid="stMain"] label[data-baseweb="radio"] > div:first-child {{
-    background: #FFFFFF !important; border: 2px solid #9AA7C2 !important;
-}}
-[data-testid="stMain"] label[data-baseweb="radio"]:has(input:checked) > div:first-child {{
-    background: {RED} !important; border-color: {RED} !important;
-}}
-[data-testid="stSidebar"] label[data-baseweb="radio"]:not(:has(input:checked)) > div:first-child {{
-    background: rgba(255,255,255,.14) !important; border: 2px solid rgba(255,255,255,.75) !important;
-}}
-[data-testid="stSidebar"] label[data-baseweb="radio"]:has(input:checked) > div:first-child {{
-    background: #FFFFFF !important; border-color: #FFFFFF !important;
-}}
-
-/* slider */
-[data-testid="stMain"] [data-testid="stSlider"] [data-testid="stTickBar"] * {{ color: #5B6788 !important; }}
-[data-testid="stMain"] [data-testid="stSlider"] [role="slider"] {{ background: {RED} !important; }}
-
-/* kode inline & blok kode */
-[data-testid="stMain"] code, [data-testid="stMain"] [data-testid="stMarkdownContainer"] code {{
-    background: #FBE9EC !important; color: {RED} !important; border-radius: 6px; padding: .1rem .4rem;
-}}
-[data-testid="stMain"] pre, [data-testid="stMain"] [data-testid="stCode"] {{ background: #EEF2F9 !important; }}
-[data-testid="stMain"] pre code {{ background: transparent !important; color: {INK} !important; }}
-
-/* toolbar atas (Share, dll.) */
-[data-testid="stHeader"] *, [data-testid="stToolbar"] * {{ color: {INK} !important; }}
-
-/* ===== putaran 2: semua lapisan dalam widget di formulir dibuat terang ===== */
-:root, .stApp, [data-testid="stApp"] {{ color-scheme: light !important; }}
-[data-testid="stForm"], [data-testid="stForm"] > div {{ background-color: #FFFFFF !important; }}
-
-/* kotak pilihan: lapisan luar terang, semua lapisan dalam transparan agar tidak ada blok hitam */
-[data-testid="stMain"] [data-baseweb="select"] > div {{ background-color: #F5F7FB !important; }}
-[data-testid="stMain"] [data-baseweb="select"] > div * {{ background-color: transparent !important; }}
-[data-testid="stMain"] [data-baseweb="select"] input {{
-    background-color: transparent !important; color: {INK} !important; -webkit-text-fill-color: {INK} !important;
-}}
-[data-testid="stMain"] [data-baseweb="select"] [data-baseweb="tag"] {{ background-color: #FBE9EC !important; }}
-
-/* kolom angka */
-[data-testid="stMain"] [data-baseweb="input"] > div, [data-testid="stMain"] [data-baseweb="base-input"] > div {{
-    background-color: transparent !important;
-}}
-[data-testid="stMain"] [data-baseweb="input"] input, [data-testid="stMain"] [data-baseweb="base-input"] input,
-[data-testid="stMain"] [data-testid="stNumberInput"] input {{
-    background-color: #F5F7FB !important; color: {INK} !important; -webkit-text-fill-color: {INK} !important;
-    caret-color: {RED};
-}}
-[data-testid="stMain"] [data-testid="stNumberInputContainer"] {{ border: 1px solid #D5DCEB !important; overflow: hidden; }}
-
-/* slider: angka, label, dan jalur */
-[data-testid="stMain"] [data-testid="stSlider"] div[data-baseweb="slider"] > div > div {{ background-color: transparent; }}
-[data-testid="stMain"] [data-testid="stSliderThumbValue"], [data-testid="stMain"] [data-testid="stSliderThumbValue"] * {{
-    color: {RED} !important; background: transparent !important; font-weight: 700;
-}}
-[data-testid="stMain"] [data-testid="stSliderTickBarMin"], [data-testid="stMain"] [data-testid="stSliderTickBarMax"] {{
-    color: #5B6788 !important; background: transparent !important;
-}}
-
-/* label & teks bantuan di dalam formulir */
-[data-testid="stForm"] label, [data-testid="stForm"] label *, [data-testid="stForm"] p,
-[data-testid="stForm"] [data-testid="stWidgetLabel"] * {{ color: {INK} !important; }}
-[data-testid="stForm"] [data-testid="stCaptionContainer"] * {{ color: #5B6788 !important; }}
-[data-testid="stForm"] [data-testid="stTooltipIcon"] svg {{ fill: #5B6788 !important; }}
-
-/* tombol Prediksi tetap putih di atas gradasi merah */
-[data-testid="stFormSubmitButton"] > button, [data-testid="stFormSubmitButton"] > button * {{ color: #FFFFFF !important; }}
-
-/* ===== putaran 3: pemilih lebih luas untuk kotak pilihan, dropdown, checkbox, radio ===== */
-[data-testid="stSelectbox"] [data-baseweb="select"], [data-testid="stSelectbox"] [data-baseweb="select"] *,
-[data-testid="stMultiSelect"] [data-baseweb="select"], [data-testid="stMultiSelect"] [data-baseweb="select"] * {{
-    background-color: #F5F7FB !important; color: {INK} !important; -webkit-text-fill-color: {INK} !important; opacity: 1 !important;
-}}
-[data-testid="stSelectbox"] [data-baseweb="select"] > div {{
-    border: 1px solid #D5DCEB !important; border-radius: 10px !important;
-}}
-[data-testid="stSelectbox"] [data-baseweb="select"] > div:hover, [data-testid="stSelectbox"] [data-baseweb="select"] > div:focus-within {{
-    border-color: {RED} !important;
-}}
-[data-testid="stSelectbox"] svg {{ fill: {INK} !important; color: {INK} !important; }}
-
-/* daftar dropdown yang terbuka */
-[data-testid="stSelectboxVirtualDropdown"], [data-testid="stSelectboxVirtualDropdown"] *,
-[role="listbox"], [role="listbox"] *, [data-baseweb="menu"], [data-baseweb="menu"] *,
-[data-baseweb="popover"] > div, [data-baseweb="popover"] > div > div {{
-    background-color: #FFFFFF !important; color: {INK} !important; -webkit-text-fill-color: {INK} !important;
-}}
-[data-baseweb="popover"] {{ filter: drop-shadow(0 10px 24px rgba(27,42,73,.18)); }}
-[role="option"]:hover, [role="option"]:hover *, [role="option"][aria-selected="true"], [role="option"][aria-selected="true"] *,
-[data-baseweb="menu"] li:hover, [data-baseweb="menu"] li:hover * {{ background-color: #FBE9EC !important; }}
-
-/* checkbox */
-[data-testid="stCheckbox"] label > span:first-child, [data-testid="stCheckbox"] [data-baseweb="checkbox"] > span:first-child {{
-    background-color: #FFFFFF !important; border: 2px solid #9AA7C2 !important; border-radius: 6px !important;
-}}
-[data-testid="stCheckbox"] label:has(input:checked) > span:first-child,
-[data-testid="stCheckbox"] [data-baseweb="checkbox"]:has(input:checked) > span:first-child {{
-    background-color: {RED} !important; border-color: {RED} !important;
-}}
-[data-testid="stCheckbox"] label *, [data-testid="stCheckbox"] p {{ color: {INK} !important; }}
-
-/* radio di area utama */
-[data-testid="stMain"] [role="radiogroup"] label > div:first-child {{
-    background-color: #FFFFFF !important; border: 2px solid #9AA7C2 !important;
-}}
-[data-testid="stMain"] [role="radiogroup"] label:has(input:checked) > div:first-child {{
-    background-color: {RED} !important; border-color: {RED} !important;
-}}
-[data-testid="stMain"] [role="radiogroup"] label * {{ color: {INK} !important; }}
-
-/* radio di sidebar (bulatan menu) */
-[data-testid="stSidebar"] [role="radiogroup"] label > div:first-child {{
-    background-color: rgba(255,255,255,.18) !important; border: 2px solid rgba(255,255,255,.8) !important;
-}}
-[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) > div:first-child {{
-    background-color: #FFFFFF !important; border-color: #FFFFFF !important;
-}}
-
-/* sembunyikan menu & footer bawaan Streamlit */
 footer {{ visibility: hidden; }}
 </style>
 """
@@ -636,7 +446,7 @@ def page_predict():
         show = pd.concat([contrib.head(5), contrib.tail(5)]).drop_duplicates()
         fig, ax = plt.subplots(figsize=(5.5, 4))
         ax.barh(show.index, show.values, color=[GREEN if v < 0 else RED for v in show.values])
-        ax.axvline(0, c="k", lw=0.8)
+        ax.axvline(0, c=LINE, lw=0.8)
         ax.set_xlabel("Kontribusi ke skor log-odds (merah = menaikkan risiko)")
         fig_to_st(fig)
         st.caption("Kontribusi = koefisien x nilai terstandardisasi. Menunjukkan asosiasi, bukan sebab-akibat.")
@@ -689,7 +499,7 @@ def page_eval():
         proba = art["models"][name].predict_proba(Xt)[:, 1]
         RocCurveDisplay.from_predictions(yt, proba, name=name, ax=ax1)
         PrecisionRecallDisplay.from_predictions(yt, proba, name=name, ax=ax2)
-    ax1.plot([0, 1], [0, 1], "k--", lw=0.8)
+    ax1.plot([0, 1], [0, 1], "--", c=LINE, lw=0.8)
     ax1.set_title("Kurva ROC")
     ax2.axhline(yt.mean(), ls="--", c="gray", lw=0.8)
     ax2.set_title("Kurva Precision-Recall")
