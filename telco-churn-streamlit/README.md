@@ -4,8 +4,8 @@ Proyek **Kecerdasan Buatan**: memprediksi pelanggan perusahaan telekomunikasi ya
 
 | | |
 |---|---|
-| 🌐 **Aplikasi (Streamlit)** | `ISI_LINK_STREAMLIT_DI_SINI` |
-| 📝 **Artikel (Medium)** | `ISI_LINK_MEDIUM_DI_SINI` |
+| 🌐 **Aplikasi (Streamlit)** | `https://ai-telco-churn-prediction.streamlit.app` |
+| 📝 **Artikel (Medium)** | `https://medium.com/@marcellchristian25/memprediksi-customer-churn-telekomunikasi-dengan-machine-learning-dan-streamlit-a0612611e498` |
 | 📄 **Laporan lengkap** | [`report/Laporan_Prediksi_Churn_Telco.pdf`](report/Laporan_Prediksi_Churn_Telco.pdf) |
 | 📓 **Notebook** | [`notebooks/Prediksi_Churn_Telco.ipynb`](notebooks/Prediksi_Churn_Telco.ipynb) |
 
