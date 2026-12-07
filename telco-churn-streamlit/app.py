@@ -133,11 +133,83 @@ h3 {{ border-left: 4px solid {RED}; padding-left: .6rem; margin-top: 1.4rem !imp
 hr {{ border-color: #DDE4F1 !important; }}
 code {{ color: {RED}; background: #FBE9EC; border-radius: 6px; }}
 
+/* paksa teks area utama gelap & terbaca (aman di tema terang maupun gelap) */
+[data-testid="stMain"], [data-testid="stMain"] p, [data-testid="stMain"] li,
+[data-testid="stMain"] label, [data-testid="stMain"] label p, [data-testid="stMain"] label span,
+[data-testid="stMain"] [data-testid="stMarkdownContainer"], [data-testid="stMain"] [data-testid="stMarkdownContainer"] * ,
+[data-testid="stMain"] [data-testid="stCaptionContainer"], [data-testid="stMain"] [data-testid="stCaptionContainer"] * {{
+    color: {INK};
+}}
+[data-testid="stMain"] [data-testid="stCaptionContainer"], [data-testid="stMain"] [data-testid="stCaptionContainer"] * {{ color: #5B6788; }}
+[data-testid="stMain"] h1, [data-testid="stMain"] h2, [data-testid="stMain"] h3 {{ color: {NAVY} !important; }}
+[data-testid="stMain"] code {{ color: {RED}; }}
+[data-testid="stMain"] [data-baseweb="select"] *, [data-testid="stMain"] input, [data-testid="stMain"] textarea {{
+    color: {INK} !important; -webkit-text-fill-color: {INK};
+}}
+[data-testid="stMain"] [data-baseweb="select"] svg {{ fill: {INK}; }}
+[data-testid="stMain"] [data-baseweb="tab"] {{ color: #5B6788; }}
+[data-testid="stMain"] [aria-selected="true"][data-baseweb="tab"] {{ color: {RED}; }}
+[data-testid="stMain"] [data-testid="stMetricLabel"] * {{ color: #5B6788; }}
+[data-testid="stMain"] [data-testid="stMetricValue"], [data-testid="stMain"] [data-testid="stMetricValue"] * {{ color: {NAVY}; }}
+[data-testid="stMain"] button, [data-testid="stMain"] button p, [data-testid="stMain"] button span {{ color: #FFFFFF; }}
+[data-testid="stMain"] [data-testid="stExpander"] summary, [data-testid="stMain"] [data-testid="stExpander"] summary * {{ color: {INK}; }}
+
+/* banner */
+.hero {{ margin: 0 0 1.4rem 0; border-radius: 20px; box-shadow: 0 14px 34px rgba(27,42,73,.22); overflow: hidden; }}
+.hero svg {{ display: block; width: 100%; height: auto; }}
+.side-logo {{ text-align: left; margin: .4rem 0 .2rem 0; }}
+
+/* menu navigasi sidebar: lebih besar & mudah ditekan */
+[data-testid="stSidebar"] [role="radiogroup"] > label {{ padding: .7rem 1rem; font-weight: 600; font-size: 1.02rem; }}
+[data-testid="stSidebar"] [role="radiogroup"] > label p {{ font-size: 1.02rem; }}
+
 /* sembunyikan menu & footer bawaan Streamlit */
 #MainMenu, footer {{ visibility: hidden; }}
 </style>
 """
 st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
+
+HERO_HTML = (
+    '<div class="hero"><svg viewBox="0 0 1200 230" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">'
+    '<defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1">'
+    '<stop offset="0" stop-color="#1B2A49"/><stop offset="0.6" stop-color="#3D5A80"/><stop offset="1" stop-color="#D1495B"/></linearGradient>'
+    '<radialGradient id="hglow" cx="0.78" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.28"/>'
+    '<stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient></defs>'
+    '<rect width="1200" height="230" fill="url(#hg)"/><rect width="1200" height="230" fill="url(#hglow)"/>'
+    '<g fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="2">'
+    '<circle cx="930" cy="75" r="45"/><circle cx="930" cy="75" r="95"/><circle cx="930" cy="75" r="150"/><circle cx="930" cy="75" r="210"/>'
+    '<path d="M0 205 Q150 160 300 205 T600 205 T900 205 T1200 205"/><path d="M0 220 Q150 180 300 220 T600 220 T900 220 T1200 220"/></g>'
+    '<g stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="2">'
+    '<line x1="930" y1="75" x2="700" y2="55"/><line x1="930" y1="75" x2="760" y2="170"/><line x1="930" y1="75" x2="1085" y2="45"/>'
+    '<line x1="930" y1="75" x2="1120" y2="165"/><line x1="930" y1="75" x2="615" y2="135"/><line x1="930" y1="75" x2="1020" y2="195"/></g>'
+    '<g stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" fill="none">'
+    '<path d="M930 75 L902 200 M930 75 L958 200 M911 150 L949 150 M917 122 L943 122 M906 178 L954 178"/></g>'
+    '<circle cx="930" cy="75" r="9" fill="#FFFFFF"/>'
+    '<g stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="3" fill="none" stroke-linecap="round">'
+    '<path d="M905 52 Q930 30 955 52"/><path d="M892 38 Q930 5 968 38"/></g>'
+    '<g stroke="#FFFFFF" stroke-width="2"><circle cx="700" cy="55" r="12" fill="#4C9F70"/><circle cx="760" cy="170" r="12" fill="#D1495B"/>'
+    '<circle cx="1085" cy="45" r="12" fill="#4C9F70"/><circle cx="1120" cy="165" r="12" fill="#4C9F70"/>'
+    '<circle cx="615" cy="135" r="12" fill="#D1495B"/><circle cx="1020" cy="195" r="12" fill="#4C9F70"/></g>'
+    '<g fill="#FFFFFF" fill-opacity="0.2"><rect x="70" y="150" width="28" height="40" rx="5"/><rect x="110" y="120" width="28" height="70" rx="5"/>'
+    '<rect x="150" y="135" width="28" height="55" rx="5"/><rect x="190" y="90" width="28" height="100" rx="5"/>'
+    '<rect x="230" y="105" width="28" height="85" rx="5"/><rect x="270" y="60" width="28" height="130" rx="5"/></g>'
+    '<polyline points="84,140 124,108 164,124 204,76 244,92 284,44" fill="none" stroke="#FFFFFF" stroke-width="5" '
+    'stroke-linecap="round" stroke-linejoin="round"/>'
+    '<g fill="#FFFFFF"><circle cx="84" cy="140" r="6"/><circle cx="124" cy="108" r="6"/><circle cx="164" cy="124" r="6"/>'
+    '<circle cx="204" cy="76" r="6"/><circle cx="244" cy="92" r="6"/><circle cx="284" cy="44" r="8" fill="#D1495B"/></g>'
+    '</svg></div>'
+)
+LOGO_HTML = (
+    '<div class="side-logo"><svg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">'
+    '<defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D1495B"/>'
+    '<stop offset="1" stop-color="#E9B949"/></linearGradient></defs>'
+    '<circle cx="30" cy="30" r="29" fill="url(#lg)"/>'
+    '<g stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" fill="none">'
+    '<path d="M30 22 L22 46 M30 22 L38 46 M25 37 L35 37"/><path d="M21 17 Q30 9 39 17"/><path d="M16 12 Q30 -1 44 12"/></g>'
+    '<circle cx="30" cy="22" r="3.2" fill="#FFFFFF"/></svg></div>'
+)
+NAV_ICONS = {"Beranda": "🏠", "Eksplorasi Data": "📊", "Prediksi Churn": "🔮",
+             "Evaluasi Model": "📈", "Tentang Proyek": "ℹ️"}
 
 PAGES = ["Beranda", "Eksplorasi Data", "Prediksi Churn", "Evaluasi Model", "Tentang Proyek"]
 
@@ -161,11 +233,16 @@ def get_test_table():
 df = get_data()
 art = get_artifacts()
 
+st.sidebar.markdown(LOGO_HTML, unsafe_allow_html=True)
 st.sidebar.title("Prediksi Churn Telco")
 st.sidebar.caption("Tugas Kecerdasan Buatan")
-page = st.sidebar.radio("Navigasi", PAGES)
+page = st.sidebar.radio("Navigasi", PAGES, key="nav", format_func=lambda p: f"{NAV_ICONS[p]}  {p}")
 st.sidebar.markdown("---")
 st.sidebar.markdown("**Kelompok**  \nNicholas Reiner Yorian (32250109)  \nMarcell Christian Dharmawan (32250130)")
+
+
+def go_to(target):
+    st.session_state["nav"] = target
 
 
 def fig_to_st(fig):
@@ -175,6 +252,7 @@ def fig_to_st(fig):
 
 # ------------------------------------------------------------------ BERANDA
 def page_home():
+    st.markdown(HERO_HTML, unsafe_allow_html=True)
     st.title("📡 Prediksi Customer Churn Perusahaan Telekomunikasi")
     st.write("Aplikasi ini memprediksi apakah seorang pelanggan akan **berhenti berlangganan (churn)** "
              "berdasarkan profil, layanan, dan tagihannya, menggunakan **Logistic Regression** (baseline) dan "
@@ -200,6 +278,11 @@ def page_home():
         "2. **Prediksi Churn**: isi profil seorang pelanggan lalu lihat peluang churn dan faktor penyebabnya.\n"
         "3. **Evaluasi Model**: bandingkan kinerja kedua model pada data uji.\n"
         "4. **Tentang Proyek**: metodologi, keterbatasan, dan tautan repositori.")
+
+    b1, b2, b3, b4 = st.columns(4)
+    for col, target in zip([b1, b2, b3, b4], ["Eksplorasi Data", "Prediksi Churn", "Evaluasi Model", "Tentang Proyek"]):
+        col.button(f"{NAV_ICONS[target]}  {target}", key=f"go_{target}", on_click=go_to, args=(target,),
+                   use_container_width=True)
 
     st.subheader("Temuan utama (data latih, sesuai laporan)")
     st.markdown(
