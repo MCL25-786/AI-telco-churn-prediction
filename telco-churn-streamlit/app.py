@@ -17,7 +17,7 @@ import model_utils as mu
 
 st.set_page_config(page_title="Prediksi Churn Telco", page_icon="📡", layout="wide")
 RED, GREEN, BLUE = "#E8566B", "#4FBF86", "#6C9BEA"
-BG, CARD, BORDER, TEXT, MUTED, LINE = "#0E1424", "#161E33", "#26304D", "#E8ECF6", "#9AA7C2", "#C9D2E8"
+BG, CARD, BORDER, TEXT, MUTED, LINE = "#0E1424", "#161E33", "#26304D", "#FFFFFF", "#F2F5FB", "#E6EAF5"
 
 # ------------------------------------------------------------------ tampilan (hanya gaya, bukan isi)
 sns.set_theme(style="darkgrid", rc={
@@ -132,6 +132,19 @@ a {{ color: #8DB4FF !important; }}
         border: 1px solid {BORDER}; }}
 .hero svg {{ display: block; width: 100%; height: auto; }}
 .side-logo {{ text-align: left; margin: .4rem 0 .2rem 0; }}
+
+/* semua teks putih */
+html, body, .stApp, [data-testid="stAppViewContainer"], [data-testid="stSidebar"] {{ color: #FFFFFF; }}
+[data-testid="stMarkdownContainer"], [data-testid="stMarkdownContainer"] p, [data-testid="stMarkdownContainer"] li,
+[data-testid="stMarkdownContainer"] strong, [data-testid="stMarkdownContainer"] em,
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] *,
+[data-testid="stWidgetLabel"], [data-testid="stWidgetLabel"] *, label, label p,
+[data-testid="stAlert"] *, [data-testid="stExpander"] summary *, [data-baseweb="tab"] p,
+[data-testid="stSidebar"] p, [data-testid="stSidebar"] span, [data-testid="stSidebar"] label, [data-testid="stSidebar"] li {{
+    color: #FFFFFF !important;
+}}
+[aria-selected="true"][data-baseweb="tab"] p {{ color: {RED} !important; }}
+input, textarea, [data-baseweb="select"] div, [data-baseweb="select"] span {{ color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF; }}
 
 footer {{ visibility: hidden; }}
 </style>
