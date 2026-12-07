@@ -272,8 +272,58 @@ code {{ color: {RED}; background: #FBE9EC; border-radius: 6px; }}
 /* tombol Prediksi tetap putih di atas gradasi merah */
 [data-testid="stFormSubmitButton"] > button, [data-testid="stFormSubmitButton"] > button * {{ color: #FFFFFF !important; }}
 
+/* ===== putaran 3: pemilih lebih luas untuk kotak pilihan, dropdown, checkbox, radio ===== */
+[data-testid="stSelectbox"] [data-baseweb="select"], [data-testid="stSelectbox"] [data-baseweb="select"] *,
+[data-testid="stMultiSelect"] [data-baseweb="select"], [data-testid="stMultiSelect"] [data-baseweb="select"] * {{
+    background-color: #F5F7FB !important; color: {INK} !important; -webkit-text-fill-color: {INK} !important; opacity: 1 !important;
+}}
+[data-testid="stSelectbox"] [data-baseweb="select"] > div {{
+    border: 1px solid #D5DCEB !important; border-radius: 10px !important;
+}}
+[data-testid="stSelectbox"] [data-baseweb="select"] > div:hover, [data-testid="stSelectbox"] [data-baseweb="select"] > div:focus-within {{
+    border-color: {RED} !important;
+}}
+[data-testid="stSelectbox"] svg {{ fill: {INK} !important; color: {INK} !important; }}
+
+/* daftar dropdown yang terbuka */
+[data-testid="stSelectboxVirtualDropdown"], [data-testid="stSelectboxVirtualDropdown"] *,
+[role="listbox"], [role="listbox"] *, [data-baseweb="menu"], [data-baseweb="menu"] *,
+[data-baseweb="popover"] > div, [data-baseweb="popover"] > div > div {{
+    background-color: #FFFFFF !important; color: {INK} !important; -webkit-text-fill-color: {INK} !important;
+}}
+[data-baseweb="popover"] {{ filter: drop-shadow(0 10px 24px rgba(27,42,73,.18)); }}
+[role="option"]:hover, [role="option"]:hover *, [role="option"][aria-selected="true"], [role="option"][aria-selected="true"] *,
+[data-baseweb="menu"] li:hover, [data-baseweb="menu"] li:hover * {{ background-color: #FBE9EC !important; }}
+
+/* checkbox */
+[data-testid="stCheckbox"] label > span:first-child, [data-testid="stCheckbox"] [data-baseweb="checkbox"] > span:first-child {{
+    background-color: #FFFFFF !important; border: 2px solid #9AA7C2 !important; border-radius: 6px !important;
+}}
+[data-testid="stCheckbox"] label:has(input:checked) > span:first-child,
+[data-testid="stCheckbox"] [data-baseweb="checkbox"]:has(input:checked) > span:first-child {{
+    background-color: {RED} !important; border-color: {RED} !important;
+}}
+[data-testid="stCheckbox"] label *, [data-testid="stCheckbox"] p {{ color: {INK} !important; }}
+
+/* radio di area utama */
+[data-testid="stMain"] [role="radiogroup"] label > div:first-child {{
+    background-color: #FFFFFF !important; border: 2px solid #9AA7C2 !important;
+}}
+[data-testid="stMain"] [role="radiogroup"] label:has(input:checked) > div:first-child {{
+    background-color: {RED} !important; border-color: {RED} !important;
+}}
+[data-testid="stMain"] [role="radiogroup"] label * {{ color: {INK} !important; }}
+
+/* radio di sidebar (bulatan menu) */
+[data-testid="stSidebar"] [role="radiogroup"] label > div:first-child {{
+    background-color: rgba(255,255,255,.18) !important; border: 2px solid rgba(255,255,255,.8) !important;
+}}
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) > div:first-child {{
+    background-color: #FFFFFF !important; border-color: #FFFFFF !important;
+}}
+
 /* sembunyikan menu & footer bawaan Streamlit */
-#MainMenu, footer {{ visibility: hidden; }}
+footer {{ visibility: hidden; }}
 </style>
 """
 st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
