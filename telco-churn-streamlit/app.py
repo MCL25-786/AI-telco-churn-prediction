@@ -163,6 +163,74 @@ code {{ color: {RED}; background: #FBE9EC; border-radius: 6px; }}
 [data-testid="stSidebar"] [role="radiogroup"] > label {{ padding: .7rem 1rem; font-weight: 600; font-size: 1.02rem; }}
 [data-testid="stSidebar"] [role="radiogroup"] > label p {{ font-size: 1.02rem; }}
 
+/* ===== paksa semua widget terang (tidak bergantung pada tema bawaan) ===== */
+[data-testid="stMain"] [data-baseweb="select"] > div {{
+    background: #F5F7FB !important; border: 1px solid #D5DCEB !important; border-radius: 10px !important;
+}}
+[data-testid="stMain"] [data-baseweb="select"] > div:hover {{ border-color: {RED} !important; }}
+[data-testid="stMain"] [data-baseweb="select"] div, [data-testid="stMain"] [data-baseweb="select"] span {{
+    color: {INK} !important; -webkit-text-fill-color: {INK} !important; opacity: 1 !important;
+}}
+[data-testid="stMain"] [data-baseweb="select"] svg {{ fill: {INK} !important; }}
+
+/* daftar pilihan dropdown (muncul di luar area utama) */
+[data-baseweb="popover"] [data-baseweb="menu"], [data-baseweb="popover"] ul, [data-baseweb="popover"] > div {{
+    background: #FFFFFF !important; border-radius: 12px !important;
+}}
+[data-baseweb="popover"] li, [data-baseweb="popover"] li * , [data-baseweb="popover"] [role="option"],
+[data-baseweb="popover"] [role="option"] * {{ color: {INK} !important; background: transparent; }}
+[data-baseweb="popover"] li:hover, [data-baseweb="popover"] [role="option"]:hover,
+[data-baseweb="popover"] [aria-selected="true"] {{ background: #FBE9EC !important; }}
+
+/* kolom angka + tombol +/- */
+[data-testid="stMain"] [data-baseweb="input"], [data-testid="stMain"] [data-baseweb="base-input"],
+[data-testid="stMain"] [data-testid="stNumberInputContainer"] {{
+    background: #F5F7FB !important; border-radius: 10px !important; border-color: #D5DCEB !important;
+}}
+[data-testid="stMain"] [data-testid="stNumberInput"] button {{
+    background: #E3E9F4 !important; color: {INK} !important; border: none !important; box-shadow: none !important;
+}}
+[data-testid="stMain"] [data-testid="stNumberInput"] button:hover {{ background: #FBE9EC !important; transform: none; }}
+[data-testid="stMain"] [data-testid="stNumberInput"] button *, [data-testid="stMain"] [data-testid="stNumberInput"] svg {{
+    color: {INK} !important; fill: {INK} !important;
+}}
+
+/* checkbox */
+[data-testid="stMain"] label[data-baseweb="checkbox"] > span:first-child {{
+    background: #FFFFFF !important; border: 2px solid #9AA7C2 !important; border-radius: 6px !important;
+}}
+[data-testid="stMain"] label[data-baseweb="checkbox"]:has(input:checked) > span:first-child {{
+    background: {RED} !important; border-color: {RED} !important;
+}}
+
+/* radio: area utama & sidebar */
+[data-testid="stMain"] label[data-baseweb="radio"] > div:first-child {{
+    background: #FFFFFF !important; border: 2px solid #9AA7C2 !important;
+}}
+[data-testid="stMain"] label[data-baseweb="radio"]:has(input:checked) > div:first-child {{
+    background: {RED} !important; border-color: {RED} !important;
+}}
+[data-testid="stSidebar"] label[data-baseweb="radio"]:not(:has(input:checked)) > div:first-child {{
+    background: rgba(255,255,255,.14) !important; border: 2px solid rgba(255,255,255,.75) !important;
+}}
+[data-testid="stSidebar"] label[data-baseweb="radio"]:has(input:checked) > div:first-child {{
+    background: #FFFFFF !important; border-color: #FFFFFF !important;
+}}
+
+/* slider */
+[data-testid="stMain"] [data-testid="stSlider"] [data-testid="stTickBar"] * {{ color: #5B6788 !important; }}
+[data-testid="stMain"] [data-testid="stSlider"] [role="slider"] {{ background: {RED} !important; }}
+
+/* kode inline & blok kode */
+[data-testid="stMain"] code, [data-testid="stMain"] [data-testid="stMarkdownContainer"] code {{
+    background: #FBE9EC !important; color: {RED} !important; border-radius: 6px; padding: .1rem .4rem;
+}}
+[data-testid="stMain"] pre, [data-testid="stMain"] [data-testid="stCode"] {{ background: #EEF2F9 !important; }}
+[data-testid="stMain"] pre code {{ background: transparent !important; color: {INK} !important; }}
+
+/* toolbar atas (Share, dll.) */
+[data-testid="stHeader"] *, [data-testid="stToolbar"] * {{ color: {INK} !important; }}
+
 /* sembunyikan menu & footer bawaan Streamlit */
 #MainMenu, footer {{ visibility: hidden; }}
 </style>
